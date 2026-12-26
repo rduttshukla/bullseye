@@ -1,5 +1,5 @@
 'use strict';
-const PRAISE = 'आई शाबाश';
+const PRAISE = 'आई शाबाश', TAUNT = 'खेल खतम बेटा';
 const MENU = 0, READY = 1, FLIGHT = 2, HIT = 3, CLEARED = 4, OVER = 5;
 const FLIGHT_TIME = .5, ARROWS = 5;
 // sky top, sky bottom, far hills, near hills, grass top, grass bottom
@@ -50,9 +50,9 @@ function play(name) {
   const s = actx.createBufferSource();
   s.buffer = buffers[name]; s.connect(actx.destination); s.start();
 }
-function speakPraise() {
+function speak(words) {
   if (muted || !window.speechSynthesis) return;
-  const say = new SpeechSynthesisUtterance(PRAISE);
+  const say = new SpeechSynthesisUtterance(words);
   say.lang = 'hi-IN'; say.pitch = 1.15;
   const hindi = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('hi'));
   if (hindi) say.voice = hindi;
@@ -136,7 +136,7 @@ function land() {
   const d = hypot(landX - tx, landY - ty) / tr;
   if (d >= 1) {
     if (!popped) {
-      streak = 0; popup('Miss', landX, landY - 5 * u, 8, '#fff');
+      streak = 0; popup(TAUNT, w / 2, h * .64, 12, '#fff'); speak(TAUNT);
       if (landY > horizon) burst(landX, landY, 8, theme()[5]);
     }
     return;
@@ -149,11 +149,10 @@ function land() {
   if (pts === 10) {
     bulls++; shake = 1; burst(landX, landY, 60);
     popup('BULLSEYE!', w / 2, ty - tr - 13 * u, 11, '#FFD43B');
+    popup(PRAISE, w / 2, h * .64, 14, '#FFD43B'); speak(PRAISE);
     play('bull'); navigator.vibrate?.(40);
   } else { burst(landX, landY, 10, '#E9C77B'); play('thud'); }
   popup('+' + pts + (mult > 1 ? '  x' + mult : ''), tx, ty - tr - 4 * u, 8, '#fff');
-  popup(PRAISE, w / 2, h * .64, 14, '#FFD43B');
-  speakPraise();
 }
 function afterHit() {
   if (arrows > 0) return nextShot();
