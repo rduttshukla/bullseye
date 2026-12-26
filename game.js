@@ -1,5 +1,5 @@
 'use strict';
-const PRAISE = 'आई शाबाश', TAUNT = 'खेल खतम बेटा';
+const PRAISE = 'आई शाबाश', TAUNT = 'खेल खतम बेटा', BALLOON = 'मुझको क्यों तोड़ा?';
 const MENU = 0, READY = 1, FLIGHT = 2, HIT = 3, CLEARED = 4, OVER = 5;
 const FLIGHT_TIME = .5, ARROWS = 5;
 // sky top, sky bottom, far hills, near hills, grass top, grass bottom
@@ -134,6 +134,7 @@ function land() {
     return false;
   });
   const d = hypot(landX - tx, landY - ty) / tr;
+  if (popped && d >= .14) { popup(BALLOON, w / 2, h * .64, 11, '#FFE58A'); speak(BALLOON); }
   if (d >= 1) {
     if (!popped) {
       streak = 0; popup(TAUNT, w / 2, h * .64, 12, '#fff'); speak(TAUNT);
